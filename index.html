@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>홍준택 | Portfolio</title>
+    <style>
+        /* --- 1. DESIGN SYSTEM & RESET --- */
+        :root {
+            --primary-sky: #4ea8de;
+            --primary-deep-sky: #48cae4;
+            --accent-yellow: #ffb703;
+            --ocean-blue: #0077b6;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(78, 168, 222, 0.3);
+            --text-main: #03045e;
+            --text-sub: #023e8a;
+            --font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--font-family);
+            /* 어두운 톤 제거: 밝은 하늘에서 푸른 바다로 이어지는 화창한 그라데이션 */
+            background: linear-gradient(180deg, #caf0f8 0%, #ade8f4 30%, #4ea8de 70%, #0077b6 100%);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Common Section Style */
+        section {
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .section-title::before, .section-title::after {
+            content: '';
+            display: inline-block;
+            width: 40px;
+            height: 4px;
+            background: var(--accent-yellow);
+            border-radius: 2px;
+        }
+
+        /* --- 2. HERO SECTION & BACKGROUND (햇빛과 대형 해적선) --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            /* 상단 햇빛 효과 연출 */
+            background: radial-gradient(circle at 50% -20%, #ffffff 0%, rgba(255, 236, 179, 0.6) 40%, transparent 70%);
+        }
+
+        /* 햇빛 레이 효과 */
+        .sun-ray {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150%;
+            height: 100%;
+            background: repeating-conic-gradient(from 0deg at 50% 0%, rgba(255,255,255,0.15) 0deg 10deg, transparent 10deg 20deg);
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* 움직이는 실시간 파도 */
+        .ocean {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 220px;
+            background: transparent;
+            overflow: hidden;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,42.4V120H0Z" fill="%234ea8de" opacity="0.7"/></svg>') repeat-x;
+            background-size: 50% 100%;
+            animation: waveMotion 14s linear infinite;
+        }
+
+        .wave.wave2 {
+            bottom: -15px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,42.4V120H0Z" fill="%230077b6" opacity="0.9"/></svg>') repeat-x;
+            background-size: 50% 100%;
+            animation: waveMotionReverse 9s linear infinite;
+        }
+
+        @keyframes waveMotion {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes waveMotionReverse {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* 크고 구체적으로 바뀐 해적선 */
+        .pirate-ship {
+            position: absolute;
+            bottom: 70px;
+            left: 20%;
+            width: 220px;
+            height: 200px;
+            z-index: 2;
+            transform-origin: bottom center;
+            animation: shipSailing 5s ease-in-out infinite alternate, shipMoveAcross 45s linear infinite;
+            pointer-events: none;
+        }
+
+        /* 갈색 목선과 다중 돛 디자인 */
+        .ship-hull {
+            position: absolute;
+            bottom: 0;
+            width: 180px;
+            height: 50px;
+            background: #5c3d2e;
+            border-bottom-left-radius: 50px 50px;
+            border-bottom-right-radius: 120px 50px;
+            border-top-right-radius: 10px;
+            box-shadow: inset 0 8px 0 #865439, 0 8px 15px rgba(0,0,0,0.15);
+        }
+        /* 메인 돛대 */
+        .ship-mast-main {
+            position: absolute;
+            bottom: 45px;
+            left: 80px;
+            width: 8px;
+            height: 120px;
+            background: #3d251e;
+        }
+        /* 앞 돛대 */
+        .ship-mast-front {
+            position: absolute;
+            bottom: 45px;
+            left: 35px;
+            width: 6px;
+            height: 95px;
+            background: #3d251e;
+        }
+        /* 대형 메인 백색 돛 */
+        .ship-sail-main {
+            position: absolute;
+            bottom: 65px;
+            left: 88px;
+            width: 65px;
+            height: 80px;
+            background: #f4f1de;
+            border-radius: 0 90% 80% 0;
+            box-shadow: -5px 0 0 rgba(0,0,0,0.05);
+        }
+        /* 보조 전면 돛 */
+        .ship-sail-front {
+            position: absolute;
+            bottom: 60px;
+            left: 41px;
+            width: 45px;
+            height: 60px;
+            background: #eae6df;
+            border-radius: 0 90% 80% 0;
+        }
+        /* 해적 깃발 */
+        .ship-flag {
+            position: absolute;
+            top: 30px;
+            left: 65px;
+            width: 24px;
+            height: 15px;
+            background: #222;
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+        }
+
+        @keyframes shipSailing {
+            0% { transform: rotate(-3deg) translateY(0); }
+            100% { transform: rotate(4deg) translateY(-10px); }
+        }
+
+        @keyframes shipMoveAcross {
+            0% { left: -250px; }
+            100% { left: 100%; }
+        }
+
+        /* 콘텐츠 스타일 */
+        .hero-content {
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-title {
+            font-size: 6rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            letter-spacing: -1px;
+            text-shadow: 0 4px 15px rgba(255, 255, 255, 0.6);
+        }
+
+        .hero-statement {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #d90429; /* 한층 더 강렬하고 명확한 붉은색 계열 포인트 */
+            margin-bottom: 2.5rem;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(255, 255, 255, 0.9);
+            word-break: keep-all;
+        }
+
+        /* 타이핑 애니메이션 영역 */
+        .typing-container {
+            font-size: 1.3rem;
+            font-weight: 600;
+            min-height: 35px;
+            color: var(--text-sub);
+            background: rgba(255, 255, 255, 0.6);
+            display: inline-block;
+            padding: 0.4rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .typing-text {
+            border-right: 3px solid var(--text-main);
+            padding-right: 5px;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--text-main); }
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+            40% { transform: translate(-50%, -10px); }
+            60% { transform: translate(-50%, -5px); }
+        }
+
+        /* --- 3. CARD UI SYSTEM (COMMON) --- */
+        /* 시인성을 높이기 위해 밝고 깔끔한 프리미엄 밀크 글래스 스타일 적용 */
+        .game-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(2, 62, 138, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-yellow);
+            box-shadow: 0 25px 50px rgba(0, 119, 182, 0.25);
+        }
+
+        /* --- 4. ABOUT ME SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            align-items: stretch;
+        }
+
+        .profile-main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(202, 240, 248, 0.4) 100%);
+        }
+
+        .profile-avatar {
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(135deg, var(--accent-yellow), var(--primary-sky));
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .profile-avatar::after {
+            content: '⚓';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            font-size: 1.5rem;
+            background: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--primary-sky);
+            color: var(--ocean-blue);
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .profile-tag {
+            font-size: 1rem;
+            color: var(--text-sub);
+            background: rgba(78, 168, 222, 0.15);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+        }
+
+        .info-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            border-left: 5px solid var(--primary-sky);
+        }
+
+        .info-label {
+            font-weight: 800;
+            width: 120px;
+            color: var(--ocean-blue);
+            font-size: 1.1rem;
+        }
+
+        .info-value {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* --- 5. MY FAVORITES SECTION --- */
+        .fav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .fav-card {
+            text-align: center;
+        }
+
+        .fav-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .fav-card:hover .fav-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .fav-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--ocean-blue);
+        }
+
+        .fav-list {
+            list-style: none;
+        }
+
+        .fav-list li {
+            margin: 0.6rem 0;
+            color: var(--text-sub);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        /* --- 6. MY DREAM SECTION --- */
+        .dream-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .dream-card {
+            background: linear-gradient(135deg, #ffffff 0%, rgba(202, 240, 248, 0.6) 100%);
+        }
+
+        .dream-flex {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .dream-graphic {
+            font-size: 5rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .dream-content h3 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-bottom: 0.8rem;
+        }
+
+        .dream-highlight {
+            color: #d90429;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+
+        .dream-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(217, 4, 41, 0.15);
+            z-index: -1;
+        }
+
+        .dream-text {
+            color: var(--text-sub);
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* --- 7. QUOTE SECTION --- */
+        .quote-section {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 6rem 0;
+            border-top: 1px solid rgba(255,255,255,0.5);
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .quote-card {
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: center;
+            border: none;
+            background: none;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        .quote-icon {
+            font-size: 2.5rem;
+            color: var(--primary-sky);
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.5;
+            color: var(--text-main);
+            word-break: keep-all;
+        }
+
+        /* --- 8. FOOTER --- */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            background: #0077b6;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* --- 9. RESPONSIVE DESIGN --- */
+        @media (max-width: 968px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 4.5rem;
+            }
+            .hero-statement {
+                font-size: 1.4rem;
+            }
+            .dream-flex {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            .quote-text {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 3.2rem;
+            }
+            .hero-statement {
+                font-size: 1.2rem;
+            }
+            section {
+                padding: 5rem 0;
+            }
+            .game-card {
+                padding: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero">
+        <div class="sun-ray"></div>
+        
+        <div class="pirate-ship">
+            <div class="ship-flag">☠</div>
+            <div class="ship-sail-front"></div>
+            <div class="ship-sail-main"></div>
+            <div class="ship-mast-front"></div>
+            <div class="ship-mast-main"></div>
+            <div class="ship-hull"></div>
+        </div>
+
+        <div class="ocean">
+            <div class="wave"></div>
+            <div class="wave wave2"></div>
+        </div>
+
+        <div class="hero-content container">
+            <h1 class="hero-title">홍준택</h1>
+            <p class="hero-statement">“듀얼로 세상을 평정하고 해적왕이 될 남자”</p>
+            <div class="typing-container">
+                <span class="typing-text"></span>
+            </div>
+        </div>
+        
+        <div class="scroll-down" onclick="document.getElementById('about').scrollIntoView();">
+            포트폴리오 탐험하기 ▼
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="game-card profile-main">
+                    <div class="profile-avatar">🏴‍☠️</div>
+                    <h3 class="profile-name">홍준택</h3>
+                    <span class="profile-tag">관심분야: 나 (Me)</span>
+                </div>
+                <div class="info-details">
+                    <div class="game-card info-row">
+                        <div class="info-label">취미</div>
+                        <div class="info-value">마술 🪄, 유희왕 듀얼 🃏, 노래방 🎤</div>
+                    </div>
+                    <div class="game-card info-row">
+                        <div class="info-label">좋아하는 것</div>
+                        <div class="info-value">원피스 🍖, 유희왕 ⚔️, 국힙 🎧</div>
+                    </div>
+                    <div class="game-card info-row">
+                        <div class="info-label">나의 매력</div>
+                        <div class="info-value">알면 알수록 빠져드는 다채로운 세계관</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="favorites">
+        <div class="container">
+            <h2 class="section-title">My Favorites</h2>
+            <div class="fav-grid">
+                <div class="game-card fav-card">
+                    <div class="fav-icon">🎬</div>
+                    <h3 class="fav-title">Animation</h3>
+                    <ul class="fav-list">
+                        <li>원피스 (Grand Line)</li>
+                        <li>유희왕 (Duel Monsters)</li>
+                    </ul>
+                </div>
+                <div class="game-card fav-card">
+                    <div class="fav-icon">🎵</div>
+                    <h3 class="fav-title">K-HipHop Artists</h3>
+                    <ul class="fav-list">
+                        <li>던말릭 (Don Malik)</li>
+                        <li>쿤디판다 (Khundi Panda)</li>
+                        <li>키드밀리 (Kid Milli)</li>
+                    </ul>
+                </div>
+                <div class="game-card fav-card">
+                    <div class="fav-icon">✨</div>
+                    <h3 class="fav-title">Lifestyle</h3>
+                    <ul class="fav-list">
+                        <li>화려한 마술 무대</li>
+                        <li>코인 노래방 명창</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dream">
+        <div class="container">
+            <h2 class="section-title">My Dream</h2>
+            <div class="dream-container">
+                <div class="game-card dream-card">
+                    <div class="dream-flex">
+                        <div class="dream-graphic">⛵</div>
+                        <div class="dream-content">
+                            <h3>나의 최종 목표는</h3>
+                            <p class="dream-text">
+                                <span class="dream-highlight">"세계 최고의 듀얼리스트이자 해적왕"</span>이 되는 것.
+                            </p>
+                            <p class="dream-text" style="margin-top: 1.5rem; font-size: 1rem; opacity: 0.9;">
+                                앞으로 도전해보고 싶은 것: <strong>원영이즘 (Wonyoungism)</strong>의 긍정적인 사고방식을 장착하고 드넓은 바다로 나아가기
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <div class="container">
+            <div class="game-card quote-card">
+                <div class="quote-icon">“</div>
+                <p class="quote-text">듀얼로 해적왕이 될 남자,</p>
+                <p class="quote-text" style="color: var(--accent-yellow);">그게 바로 나다.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer-text">Made with AI & My Imagination</p>
+        </div>
+    </footer>
+
+    <script>
+        const typingTextArray = ["내 관심 분야는 오직 '나'.", "마술처럼 놀라운 가능성.", "원영이즘으로 가득 찬 긍정 에너지."];
+        const typingElement = document.querySelector(".typing-text");
+        
+        let arrayIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentString = typingTextArray[arrayIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentString.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentString.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentString.length) {
+                typeSpeed = 2000; 
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                arrayIndex = (arrayIndex + 1) % typingTextArray.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if(typingTextArray.length) setTimeout(type, 1000);
+        });
+    </script>
+</body>
+</html>
